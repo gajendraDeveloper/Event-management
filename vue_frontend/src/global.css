@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Semantic Light Mode colors (space-separated RGB for alpha support) */
+  --color-bg-base: 248 250 252;       /* slate-50 */
+  --color-bg-surface: 255 255 255;    /* white */
+  --color-bg-muted: 241 245 249;      /* slate-100 */
+
+  --color-text-base: 15 23 42;        /* slate-900 */
+  --color-text-muted: 100 116 139;    /* slate-500 */
+  --color-text-inverse: 255 255 255;  /* white */
+
+  --color-border-base: 241 245 249;   /* slate-100 */
+  --color-border-muted: 226 232 240;  /* slate-200 */
+}
+
+.dark {
+  /* Semantic Dark Mode colors */
+  --color-bg-base: 15 23 42;          /* slate-900 */
+  --color-bg-surface: 30 41 59;       /* slate-800 */
+  --color-bg-muted: 51 65 85;         /* slate-700 */
+
+  --color-text-base: 248 250 252;     /* slate-50 */
+  --color-text-muted: 148 163 184;    /* slate-400 */
+  --color-text-inverse: 15 23 42;     /* slate-900 */
+
+  --color-border-base: 51 65 85;      /* slate-700 */
+  --color-border-muted: 71 85 105;    /* slate-600 */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: rgb(var(--color-bg-base));
+    color: rgb(var(--color-text-base));
+    @apply font-sans antialiased selection:bg-primary-100 selection:text-primary-900 transition-colors duration-200;
+  }
+
+  /* Accessibility focus ring overlays */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 dark:ring-offset-slate-900;
+  }
+}
+
+/* Custom micro-animations for premium user experience */
+.transition-all-custom {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
